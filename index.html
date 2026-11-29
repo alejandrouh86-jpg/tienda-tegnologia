@@ -27,6 +27,30 @@ body{font-family:Arial,Helvetica,sans-serif}
 .product-image-box{height:224px;background:linear-gradient(135deg,#fff1f2,#f3e8ff);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .product-image-box img{width:100%;height:100%;object-fit:contain}
 .image-fallback{width:100%;height:100%;display:none;align-items:center;justify-content:center;flex-direction:column;color:#be185d}
+
+<style>
+.sale-price-box{margin-top:14px}
+.sale-reference{
+  display:inline-block;
+  background:linear-gradient(135deg,#be185d,#7e22ce);
+  color:#fff;
+  padding:7px 12px;
+  border-radius:10px;
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:.2px;
+  box-shadow:0 5px 14px rgba(190,24,93,.22);
+}
+.sale-reference span{font-size:15px}
+.sale-current{
+  margin-top:7px;
+  font-size:1.55rem;
+  line-height:1.1;
+  font-weight:900;
+  color:#be185d;
+}
+</style>
+
 </style>
 </head>
 <body class="bg-gray-50 text-gray-800">
@@ -302,6 +326,7 @@ function mostrarProductos() {
         card.className = 'product-card bg-white rounded-2xl overflow-hidden border animar';
 
         const precio = Number(producto.Precio || 0);
+        const precioAnterior = Number(producto.Precio_Anterior || 0);
         const stock = Number(producto.Stock || 0);
         const imagen = obtenerImagen(producto);
         const marca = obtenerMarca(producto) || 'Belleza';
@@ -334,18 +359,23 @@ function mostrarProductos() {
                 <span class="inline-block bg-pink-100 text-pink-700 px-3 py-1 rounded-full text-xs font-bold mb-3">${escapeHtml(marca)}</span>
                 <h3 class="font-bold text-lg">${escapeHtml(producto.Nombre || 'Producto')}</h3>
                 <p class="text-gray-500 text-sm mt-2 line-clamp-2">${escapeHtml(producto.Descripción || 'Producto disponible en Tienda Yuri.')}</p>
-                <div class="flex items-center justify-between gap-3 mt-5">
-                    <div>
-                        <p class="text-xs text-gray-400">Precio</p>
-                        <p class="text-xl font-extrabold text-pink-600">${precio > 0 ? formatearPrecio(precio) : 'Consultar'}</p>
-                        <p class="text-xs text-gray-500 mt-1">${stock > 0 ? `Existencias: ${stock}` : 'Consultar disponibilidad'}</p>
+                <div class="sale-price-box">
+                    ${precioAnterior > precio && precio > 0
+                        ? `<div class="sale-reference">Oferta <span>${formatearPrecio(precioAnterior)}</span></div>`
+                        : ''}
+                    <div class="flex items-end justify-between gap-3 mt-2">
+                        <div>
+                            <p class="text-xs text-gray-400">Precio actual</p>
+                            <p class="sale-current">${precio > 0 ? formatearPrecio(precio) : 'Consultar'}</p>
+                            <p class="text-xs text-gray-500 mt-1">${stock > 0 ? `Existencias: ${stock}` : 'Consultar disponibilidad'}</p>
+                        </div>
+                        <button ${disponible ? '' : 'disabled'}
+                            onclick="agregarAlCarrito(${Number(producto.id)})"
+                            class="${disponible ? 'bg-pink-600 hover:bg-pink-700' : 'bg-gray-300 cursor-not-allowed'} text-white px-4 py-3 rounded-xl"
+                            title="${disponible ? 'Agregar al carrito' : 'Precio o existencia por confirmar'}">
+                            <i class="fa-solid fa-cart-plus"></i>
+                        </button>
                     </div>
-                    <button ${disponible ? '' : 'disabled'}
-                        onclick="agregarAlCarrito(${Number(producto.id)})"
-                        class="${disponible ? 'bg-pink-600 hover:bg-pink-700' : 'bg-gray-300 cursor-not-allowed'} text-white px-4 py-3 rounded-xl"
-                        title="${disponible ? 'Agregar al carrito' : 'Precio o existencia por confirmar'}">
-                        <i class="fa-solid fa-cart-plus"></i>
-                    </button>
                 </div>
             </div>`;
 
