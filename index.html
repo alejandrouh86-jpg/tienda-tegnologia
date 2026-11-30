@@ -3,358 +3,380 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tienda Yuri en Palermo | L'BEL, ésika y CYZONE — Combos y Rebajas</title>
+<title>Tienda Yuri en Palermo | L'BEL, ésika y CYZONE — Combos y Regalías</title>
 <meta name="description" content="Tienda Yuri en Palermo, Huila. Productos originales L'BEL, ésika y CYZONE, rebajas, combos con regalía y entrega a domicilio.">
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 html{scroll-behavior:smooth}
-body{font-family:Arial,Helvetica,sans-serif}
-.hero{background:linear-gradient(rgba(30,6,22,.48),rgba(48,9,58,.62)),linear-gradient(135deg,#831843,#be185d,#7e22ce)}
+body{font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+.hero{background:linear-gradient(rgba(30,6,22,.52),rgba(48,9,58,.68)),linear-gradient(135deg,#831843,#be185d,#7e22ce)}
 .product-card{transition:transform .25s ease,box-shadow .25s ease}
-.product-card:hover{transform:translateY(-6px);box-shadow:0 16px 34px rgba(190,24,93,.14)}
+.product-card:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(190,24,93,.16)}
+.combo-highlight{border:2px solid #f59e0b;box-shadow:0 10px 25px rgba(245,158,11,.15)}
 .cart-badge{min-width:22px;height:22px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:bold;position:absolute;top:-8px;right:-10px}
-.modal-bg{background:rgba(0,0,0,.65)}
+.modal-bg{background:rgba(0,0,0,.7);backdrop-filter:blur(3px)}
 #btnArriba{position:fixed;right:20px;bottom:25px;width:50px;height:50px;border-radius:50%;display:none;align-items:center;justify-content:center;background:linear-gradient(135deg,#be185d,#7e22ce);color:white;font-size:20px;box-shadow:0 8px 25px rgba(0,0,0,.25);z-index:80;transition:.25s}
 #btnArriba:hover{transform:translateY(-4px)}
 .line-clamp-2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.category-btn.active{background:#be185d;color:white;border-color:#be185d}
+.category-btn.active{background:#be185d;color:white;border-color:#be185d;box-shadow:0 4px 12px rgba(190,24,93,.25)}
 .delivery-box{background:linear-gradient(135deg,#fff1f2,#fdf4ff)}
-.sale-box{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap;margin-top:10px}
-.discount-top{margin-bottom:5px}
 .old-price{font-size:13px;color:#6b7280;text-decoration-line:line-through;text-decoration-thickness:2px;text-decoration-color:#ef4444;font-weight:700}
 .sale-price{font-size:1.55rem;font-weight:900;color:#be185d;line-height:1.05}
-.discount-badge{display:inline-flex;align-items:center;justify-content:center;background:#dc2626;color:#fff;font-size:12px;font-weight:900;padding:4px 10px;border-radius:999px;white-space:nowrap}
-.price-label{font-size:11px;color:#9ca3af;text-transform:uppercase;letter-spacing:.04em;font-weight:700}
-@keyframes aparecer{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-.animar{animation:aparecer .45s ease}
+.discount-badge{display:inline-flex;align-items:center;justify-content:center;background:#dc2626;color:#fff;font-size:11px;font-weight:900;padding:4px 10px;border-radius:999px;white-space:nowrap}
+@keyframes aparecer{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.animar{animation:aparecer .4s ease}
+@keyframes pulsoSuave{0%,100%{opacity:1}50%{opacity:.65}}
+.stock-urgente{animation:pulsoSuave 1.8s infinite}
 </style>
 </head>
 <body class="bg-gray-50 text-gray-800">
 
-<!-- Franja de regalía y combos -->
-<div class="bg-gradient-to-r from-pink-700 via-fuchsia-700 to-purple-700 text-white text-xs sm:text-sm py-2 px-4 text-center font-medium">
-  <i class="fa-solid fa-gift text-yellow-300 mr-1.5"></i>
-  <strong>¡Armá tu combo!</strong> Lleva <strong>2 o más productos</strong> o supera <strong>$90.000</strong> y recibe <strong>regalía especial + domicilio en Palermo</strong>.
+<!-- Barra Superior Dinámica de Incentivos -->
+<div class="bg-gradient-to-r from-pink-700 via-fuchsia-700 to-purple-800 text-white text-xs sm:text-sm py-2.5 px-4 text-center font-medium shadow-sm">
+  <i class="fa-solid fa-gift text-yellow-300 mr-1.5 animate-bounce"></i>
+  <strong>¡PROMO PALERMO!</strong> Lleva <strong>2+ productos</strong> y recibe <strong>Regalía Sorpresa</strong> · Compras de <strong>$90.000+</strong> tienen <strong>Domicilio GRATIS</strong>.
 </div>
 
-<header class="bg-white shadow-md sticky top-0 z-50">
+<header class="bg-white/95 backdrop-blur-md shadow-md sticky top-0 z-50">
   <div class="max-w-7xl mx-auto px-4">
     <div class="flex items-center justify-between h-16">
       <a href="#inicio" class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-full bg-gradient-to-br from-pink-600 to-purple-600 flex items-center justify-center text-white text-xl shadow">
+        <div class="w-11 h-11 rounded-full bg-gradient-to-br from-pink-600 to-purple-600 flex items-center justify-center text-white text-xl shadow-md">
           <i class="fa-solid fa-bag-shopping"></i>
         </div>
         <div>
-          <h1 class="font-bold text-lg text-pink-700 leading-tight">Tienda Yuri</h1>
-          <p class="text-xs text-gray-500">Palermo, Huila · Combos y Rebajas</p>
+          <h1 class="font-extrabold text-lg text-pink-700 leading-tight">Tienda Yuri</h1>
+          <p class="text-xs text-gray-500 font-medium">Palermo, Huila · Belleza & Regalías</p>
         </div>
       </a>
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
-        <a href="#inicio" class="hover:text-pink-600">Inicio</a>
-        <a href="#combos" class="hover:text-pink-600 text-pink-700 font-bold">Combos y Regalías</a>
-        <a href="#productos" class="hover:text-pink-600">Productos</a>
-        <a href="#entrega" class="hover:text-pink-600">Entrega</a>
-        <a href="#contacto" class="hover:text-pink-600">Contacto</a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold">
+        <a href="#inicio" class="hover:text-pink-600 transition">Inicio</a>
+        <a href="#combos" class="text-pink-700 hover:text-pink-800 flex items-center gap-1"><i class="fa-solid fa-gift text-amber-500"></i>Regalías</a>
+        <a href="#productos" class="hover:text-pink-600 transition">Catálogo</a>
+        <a href="#entrega" class="hover:text-pink-600 transition">Domicilios</a>
+        <a href="#contacto" class="hover:text-pink-600 transition">Contacto</a>
       </nav>
       <div class="flex items-center gap-4">
-        <button onclick="abrirCarrito()" class="relative text-pink-700 hover:text-pink-900 text-xl" aria-label="Abrir carrito">
+        <button onclick="abrirCarrito()" class="relative bg-pink-50 hover:bg-pink-100 text-pink-700 px-3.5 py-2 rounded-xl text-lg transition flex items-center gap-2" aria-label="Abrir carrito">
           <i class="fa-solid fa-cart-shopping"></i>
-          <span id="cartCount" class="cart-badge bg-pink-600 text-white">0</span>
+          <span class="hidden sm:inline text-xs font-bold">Mi Bolsa</span>
+          <span id="cartCount" class="cart-badge bg-pink-600 text-white shadow">0</span>
         </button>
-        <button onclick="abrirLogin()" class="hidden sm:block bg-pink-600 hover:bg-pink-700 text-white px-4 py-2 rounded-lg text-sm font-semibold">
-          <i class="fa-solid fa-user mr-1"></i>Mi cuenta
+        <button onclick="abrirLogin()" class="hidden sm:block bg-gray-900 hover:bg-gray-800 text-white px-4 py-2 rounded-xl text-xs font-bold transition">
+          <i class="fa-solid fa-user mr-1"></i>Admin
         </button>
-        <button onclick="toggleMenu()" class="md:hidden text-xl" aria-label="Abrir menú">
+        <button onclick="toggleMenu()" class="md:hidden text-xl text-gray-700" aria-label="Abrir menú">
           <i class="fa-solid fa-bars"></i>
         </button>
       </div>
     </div>
-    <div id="mobileMenu" class="hidden md:hidden pb-4 text-sm">
+    <div id="mobileMenu" class="hidden md:hidden pb-4 text-sm font-medium border-t pt-2">
       <a href="#inicio" onclick="toggleMenu()" class="block py-2">Inicio</a>
-      <a href="#combos" onclick="toggleMenu()" class="block py-2 font-bold text-pink-700">Combos y Regalías</a>
-      <a href="#productos" onclick="toggleMenu()" class="block py-2">Productos</a>
-      <a href="#categorias" onclick="toggleMenu()" class="block py-2">Categorías</a>
+      <a href="#combos" onclick="toggleMenu()" class="block py-2 font-bold text-pink-700">🎁 Niveles de Regalía</a>
+      <a href="#productos" onclick="toggleMenu()" class="block py-2">Catálogo Completo</a>
+      <a href="#categorias" onclick="toggleMenu()" class="block py-2">Marcas</a>
       <a href="#entrega" onclick="toggleMenu()" class="block py-2">Entrega a domicilio</a>
       <a href="#contacto" onclick="toggleMenu()" class="block py-2">Contacto</a>
     </div>
   </div>
 </header>
 
+<!-- HERO SECTION -->
 <section id="inicio" class="hero text-white relative overflow-hidden">
   <div class="max-w-7xl mx-auto px-4 py-12 md:py-16 relative z-10">
     <div class="grid lg:grid-cols-2 items-center gap-8 lg:gap-12">
       <div class="max-w-2xl">
-        <div class="inline-flex items-center bg-white/15 backdrop-blur-sm border border-white/25 px-4 py-2 rounded-full mb-5 text-sm">
-          <i class="fa-solid fa-wand-magic-sparkles text-yellow-300 mr-2"></i>
-          Rebajas activas + regalía por combo en Palermo
+        <div class="inline-flex items-center bg-white/15 backdrop-blur-sm border border-white/25 px-4 py-2 rounded-full mb-5 text-xs sm:text-sm font-semibold">
+          <i class="fa-solid fa-sparkles text-yellow-300 mr-2"></i>
+          100% Originales · Entrega inmediata en Palermo
         </div>
         <h2 class="text-4xl md:text-6xl font-extrabold leading-tight">
-          Tu belleza con <span class="text-pink-200">regalía y rebaja</span>
+          Consiéntete hoy y lleva <span class="text-yellow-300">regalía gratis</span>
         </h2>
-        <p class="mt-5 text-lg md:text-xl text-white/90">
-          Originales <strong>L'BEL, ésika y CYZONE</strong> en <strong>Palermo, Huila</strong>. Arma tu combo, aprovecha descuentos y recibe en la puerta de tu casa.
+        <p class="mt-5 text-base md:text-xl text-white/90 leading-relaxed">
+          Encuentra tus favoritos de <strong>L'BEL, ésika y CYZONE</strong> con precios de rebaja. Arma tu combo de 2 o más productos y desbloquea premios al instante.
         </p>
         <div class="flex flex-wrap gap-3 mt-7">
-          <a href="#productos" onclick="filtrarCategoria('REBAJAS')" class="bg-yellow-300 text-gray-900 px-6 py-3 rounded-xl font-extrabold hover:bg-yellow-200 shadow-lg">
-            <i class="fa-solid fa-fire mr-2"></i>Ver rebajas
+          <a href="#productos" onclick="filtrarCategoria('REBAJAS')" class="bg-yellow-300 text-gray-950 px-6 py-3.5 rounded-xl font-extrabold hover:bg-yellow-200 shadow-lg transition flex items-center">
+            <i class="fa-solid fa-fire text-red-600 mr-2"></i>Ver Rebajas Hoy
           </a>
-          <a href="#combos" class="bg-white text-pink-700 px-6 py-3 rounded-xl font-bold hover:bg-pink-50 shadow-lg">
-            <i class="fa-solid fa-gift mr-2"></i>Ver combos y regalos
+          <a href="#productos" onclick="filtrarCategoria('COMBOS')" class="bg-white text-pink-700 px-6 py-3.5 rounded-xl font-extrabold hover:bg-pink-50 shadow-lg transition flex items-center">
+            <i class="fa-solid fa-gift mr-2"></i>Combos con Regalía
           </a>
-          <button onclick="abrirCarrito()" class="border-2 border-white px-5 py-3 rounded-xl font-bold hover:bg-white hover:text-pink-700 transition">
-            <i class="fa-solid fa-cart-shopping mr-2"></i>Mi carrito
-          </button>
         </div>
-        <div class="mt-6 flex flex-wrap gap-5 text-sm text-white/90">
-          <span><i class="fa-solid fa-truck-fast mr-2 text-yellow-300"></i>Domicilio en Palermo</span>
-          <span><i class="fa-solid fa-gift mr-2 text-yellow-300"></i>Regalía en combos de 2+</span>
-          <span><i class="fa-brands fa-whatsapp mr-2 text-green-300"></i>Atención directa por WhatsApp</span>
+        <div class="mt-7 grid grid-cols-3 gap-3 max-w-md text-xs sm:text-sm text-white/90 border-t border-white/20 pt-5">
+          <div><p class="font-extrabold text-yellow-300 text-base">2+ Ítems</p><p>Regalía incluida</p></div>
+          <div><p class="font-extrabold text-yellow-300 text-base">$90.000+</p><p>Envío gratis Palermo</p></div>
+          <div><p class="font-extrabold text-yellow-300 text-base">Pago Fácil</p><p>Contraentrega / Nequi</p></div>
         </div>
       </div>
 
       <div class="relative min-h-[360px] md:min-h-[430px] flex items-end justify-center">
-        <div class="absolute bottom-0 w-72 h-72 md:w-96 md:h-96 rounded-full bg-white/10"></div>
+        <div class="absolute bottom-0 w-72 h-72 md:w-96 md:h-96 rounded-full bg-pink-500/20 blur-xl"></div>
         <img
           src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=900&q=85"
-          alt="Mujer maquillada para Tienda Yuri"
-          class="relative z-10 h-[380px] md:h-[470px] w-auto max-w-full object-cover object-top rounded-[7rem_7rem_2rem_2rem] shadow-2xl border-4 border-white/20"
+          alt="Belleza Tienda Yuri Palermo"
+          class="relative z-10 h-[380px] md:h-[460px] w-auto max-w-full object-cover object-top rounded-[7rem_7rem_2rem_2rem] shadow-2xl border-4 border-white/25"
           loading="eager">
-        <div class="absolute z-20 bottom-8 left-4 md:left-10 bg-white text-gray-800 rounded-2xl px-4 py-3 shadow-xl">
-          <p class="text-xs font-bold text-pink-600"><i class="fa-solid fa-gift mr-1"></i>Beneficio Tienda Yuri</p>
-          <p class="font-extrabold text-sm md:text-base">2+ productos = ¡Regalía incluida! ✨</p>
+        <div class="absolute z-20 bottom-6 left-2 md:left-6 bg-white text-gray-900 rounded-2xl px-4 py-3 shadow-2xl border border-pink-100">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-lg"><i class="fa-solid fa-gift"></i></div>
+            <div>
+              <p class="text-xs font-bold text-pink-600 uppercase">Beneficio Activo</p>
+              <p class="font-extrabold text-sm">¡Arma tu dúo y gana premio! ✨</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Sección Combos y Regalías -->
-<section id="combos" class="py-10 bg-pink-50/70 border-b border-pink-100">
+<!-- TABLA DE PREMIOS / NIVELES DE REGALÍA -->
+<section id="combos" class="py-10 bg-gradient-to-b from-pink-50 to-white border-b border-pink-100">
   <div class="max-w-7xl mx-auto px-4">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
-      <div>
-        <span class="inline-block bg-pink-600 text-white text-xs font-bold px-3 py-1 rounded-full mb-2">MÁS LLEVAS, MÁS Ganas</span>
-        <h2 class="text-3xl font-extrabold text-gray-900">Combos y regalía por tu compra</h2>
-        <p class="text-gray-600 mt-1">Combina fragancias, maquillaje o cuidado facial de L'BEL, ésika y CYZONE.</p>
-      </div>
+    <div class="text-center max-w-2xl mx-auto mb-8">
+      <span class="inline-block bg-pink-100 text-pink-700 text-xs font-extrabold px-3.5 py-1 rounded-full uppercase tracking-wider mb-2">Sistema de Recompensas</span>
+      <h2 class="text-3xl font-extrabold text-gray-900">¿Qué ganas al comprar en Tienda Yuri?</h2>
+      <p class="text-gray-600 mt-2 text-sm sm:text-base">Tu carrito calcula tus premios automáticamente mientras agregas productos.</p>
     </div>
     <div class="grid md:grid-cols-3 gap-5">
-      <div class="bg-white rounded-2xl p-6 border border-pink-100 shadow-sm">
-        <div class="w-12 h-12 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center text-xl mb-4"><i class="fa-solid fa-gift"></i></div>
-        <h3 class="font-bold text-lg">Nivel 1 · Combo Dúo (2+ ítems)</h3>
-        <p class="text-sm text-gray-600 mt-1">Al llevar 2 o más productos en tu pedido, te sumamos una <strong>regalía sorpresa de belleza</strong>.</p>
+      <div class="bg-white rounded-2xl p-6 border-2 border-pink-100 shadow-sm relative overflow-hidden">
+        <span class="absolute top-3 right-3 bg-pink-100 text-pink-700 text-xs font-extrabold px-2.5 py-1 rounded-full">Nivel 1</span>
+        <div class="w-12 h-12 rounded-2xl bg-pink-600 text-white flex items-center justify-center text-xl mb-4 shadow"><i class="fa-solid fa-gift"></i></div>
+        <h3 class="font-extrabold text-lg text-gray-900">Lleva 2+ Productos</h3>
+        <p class="text-sm text-gray-600 mt-2">Combina cualquier producto del catálogo y recibe una <strong>Regalía Sorpresa</strong> (muestra de perfume, labial o crema).</p>
       </div>
-      <div class="bg-white rounded-2xl p-6 border border-purple-100 shadow-sm">
-        <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center text-xl mb-4"><i class="fa-solid fa-truck-fast"></i></div>
-        <h3 class="font-bold text-lg">Nivel 2 · Pedido desde $90.000</h3>
-        <p class="text-sm text-gray-600 mt-1">Supera los <strong>$90.000</strong> y obtén <strong>domicilio sin costo en Palermo</strong> además de tu regalía.</p>
+      <div class="bg-white rounded-2xl p-6 border-2 border-purple-200 shadow-md relative overflow-hidden">
+        <span class="absolute top-3 right-3 bg-purple-600 text-white text-xs font-extrabold px-2.5 py-1 rounded-full">Más Popular</span>
+        <div class="w-12 h-12 rounded-2xl bg-purple-600 text-white flex items-center justify-center text-xl mb-4 shadow"><i class="fa-solid fa-truck-fast"></i></div>
+        <h3 class="font-extrabold text-lg text-gray-900">Compras desde $90.000</h3>
+        <p class="text-sm text-gray-600 mt-2">Obtienes <strong>Domicilio 100% GRATIS</strong> en todo Palermo, Huila + tu Regalía Sorpresa asegurada.</p>
       </div>
-      <div class="bg-white rounded-2xl p-6 border border-amber-100 shadow-sm">
-        <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl mb-4"><i class="fa-solid fa-tags"></i></div>
-        <h3 class="font-bold text-lg">Nivel 3 · Rebajas acumulables</h3>
-        <p class="text-sm text-gray-600 mt-1">Muchos productos ya tienen descuento directo; agrégalos a tu carrito y mira tu beneficio en vivo.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="entrega" class="py-8">
-  <div class="max-w-7xl mx-auto px-4">
-    <div class="delivery-box border border-pink-100 rounded-2xl p-6 md:p-8">
-      <div class="flex flex-col md:flex-row items-center gap-6">
-        <div class="w-16 h-16 rounded-full bg-pink-600 text-white flex items-center justify-center text-2xl flex-shrink-0"><i class="fa-solid fa-truck-fast"></i></div>
-        <div class="flex-1 text-center md:text-left">
-          <h2 class="text-2xl font-bold text-gray-800">¡Recibe tus productos en casa en Palermo!</h2>
-          <p class="text-gray-600 mt-2">Arma tu pedido aquí, revisa tu regalía en el carrito y coordina la entrega por WhatsApp.</p>
-        </div>
-        <a href="https://wa.me/573203664703?text=Hola%20Yuri%2C%20quiero%20consultar%20combos%20y%20entrega%20a%20domicilio%20en%20Palermo." target="_blank" rel="noopener noreferrer" class="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-xl font-bold whitespace-nowrap">
-          <i class="fa-brands fa-whatsapp mr-2"></i>Consultar por WhatsApp
-        </a>
+      <div class="bg-white rounded-2xl p-6 border-2 border-amber-200 shadow-sm relative overflow-hidden">
+        <span class="absolute top-3 right-3 bg-amber-100 text-amber-800 text-xs font-extrabold px-2.5 py-1 rounded-full">Nivel VIP</span>
+        <div class="w-12 h-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center text-xl mb-4 shadow"><i class="fa-solid fa-crown"></i></div>
+        <h3 class="font-extrabold text-lg text-gray-900">Compras desde $150.000</h3>
+        <p class="text-sm text-gray-600 mt-2">Te llevas <strong>Regalía VIP de Tamaño Especial</strong> + Envío Gratis + Prioridad de entrega.</p>
       </div>
     </div>
   </div>
 </section>
 
+<!-- MARCAS -->
 <section id="categorias" class="py-10 bg-white">
   <div class="max-w-7xl mx-auto px-4">
-    <div class="text-center mb-8">
-      <h2 class="text-3xl font-bold">Compra por marca</h2>
-      <p class="text-gray-500 mt-2">Filtra al instante y mezcla marcas para armar tu combo.</p>
+    <div class="flex flex-col sm:flex-row justify-between items-center mb-6">
+      <div>
+        <h2 class="text-2xl font-extrabold">Explora por marca favorita</h2>
+        <p class="text-gray-500 text-sm">Puedes mezclar marcas en un mismo pedido para ganar regalías.</p>
+      </div>
     </div>
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
-      <button onclick="filtrarCategoria('L BEL')" class="bg-gradient-to-br from-purple-600 to-pink-600 text-white rounded-2xl p-7 text-left hover:scale-[1.02] transition">
-        <i class="fa-solid fa-sparkles text-3xl mb-4"></i>
-        <h3 class="text-2xl font-bold">L'BEL</h3>
-        <p class="mt-2 text-white/85">Cuidado facial, alta perfumería y tratamientos.</p>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <button onclick="filtrarCategoria('L BEL')" class="bg-gradient-to-r from-purple-700 to-pink-700 text-white rounded-2xl p-6 text-left hover:scale-[1.01] transition shadow-sm flex items-center justify-between">
+        <div>
+          <h3 class="text-2xl font-extrabold">L'BEL</h3>
+          <p class="text-xs text-white/85 mt-1">Alta perfumería y tratamiento facial</p>
+        </div>
+        <i class="fa-solid fa-sparkles text-3xl text-white/80"></i>
       </button>
-      <button onclick="filtrarCategoria('Esika')" class="bg-gradient-to-br from-pink-500 to-rose-500 text-white rounded-2xl p-7 text-left hover:scale-[1.02] transition">
-        <i class="fa-solid fa-heart text-3xl mb-4"></i>
-        <h3 class="text-2xl font-bold">ésika</h3>
-        <p class="mt-2 text-white/85">Fragancias icónicas, color y estilo diario.</p>
+      <button onclick="filtrarCategoria('Esika')" class="bg-gradient-to-r from-pink-600 to-rose-500 text-white rounded-2xl p-6 text-left hover:scale-[1.01] transition shadow-sm flex items-center justify-between">
+        <div>
+          <h3 class="text-2xl font-extrabold">ésika</h3>
+          <p class="text-xs text-white/85 mt-1">Aromas inolvidables y maquillaje</p>
+        </div>
+        <i class="fa-solid fa-heart text-3xl text-white/80"></i>
       </button>
-      <button onclick="filtrarCategoria('CYZONE')" class="bg-gradient-to-br from-fuchsia-600 to-purple-600 text-white rounded-2xl p-7 text-left hover:scale-[1.02] transition">
-        <i class="fa-solid fa-wand-magic-sparkles text-3xl mb-4"></i>
-        <h3 class="text-2xl font-bold">CYZONE</h3>
-        <p class="mt-2 text-white/85">Tendencias, maquillaje fresco y aromas juveniles.</p>
+      <button onclick="filtrarCategoria('CYZONE')" class="bg-gradient-to-r from-fuchsia-600 to-purple-600 text-white rounded-2xl p-6 text-left hover:scale-[1.01] transition shadow-sm flex items-center justify-between">
+        <div>
+          <h3 class="text-2xl font-extrabold">CYZONE</h3>
+          <p class="text-xs text-white/85 mt-1">Tendencia, color y frescura</p>
+        </div>
+        <i class="fa-solid fa-wand-magic-sparkles text-3xl text-white/80"></i>
       </button>
     </div>
   </div>
 </section>
 
+<!-- CATÁLOGO DE PRODUCTOS -->
 <section id="productos" class="py-12">
   <div class="max-w-7xl mx-auto px-4">
-    <div class="flex flex-col md:flex-row justify-between items-center gap-4 mb-8">
+    <div class="flex flex-col md:flex-row justify-between items-center gap-4 mb-6">
       <div>
-        <h2 class="text-3xl font-bold">Productos</h2>
-        <p class="text-gray-500">Agrega 2 o más para activar tu regalía de combo.</p>
+        <h2 class="text-3xl font-extrabold text-gray-900">Catálogo Disponible</h2>
+        <p class="text-gray-500 text-sm mt-1">Existencias reales en Palermo. ¡Aprovecha antes de que se agoten!</p>
       </div>
       <div class="relative w-full md:w-80">
-        <input id="searchInput" type="text" placeholder="Buscar producto, aroma o marca..." oninput="buscarProductos()" class="w-full border rounded-xl px-4 py-3 pr-10 focus:ring-2 focus:ring-pink-500 outline-none bg-white">
-        <i class="fa-solid fa-magnifying-glass absolute right-4 top-4 text-gray-400"></i>
+        <input id="searchInput" type="text" placeholder="Buscar perfume, labial, crema..." oninput="buscarProductos()" class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 pr-10 focus:border-pink-500 outline-none bg-white text-sm">
+        <i class="fa-solid fa-magnifying-glass absolute right-4 top-3.5 text-gray-400"></i>
       </div>
     </div>
 
+    <!-- Filtros rápidos -->
     <div class="flex flex-wrap gap-2 mb-8">
-      <button onclick="filtrarCategoria('TODOS')" class="category-btn active border px-4 py-2 rounded-full text-sm font-semibold" data-category="TODOS">Todos</button>
-      <button onclick="filtrarCategoria('REBAJAS')" class="category-btn border border-red-200 text-red-600 px-4 py-2 rounded-full text-sm font-bold" data-category="REBAJAS"><i class="fa-solid fa-fire mr-1"></i>Rebajas</button>
-      <button onclick="filtrarCategoria('L BEL')" class="category-btn border px-4 py-2 rounded-full text-sm font-semibold" data-category="L BEL">L'BEL</button>
-      <button onclick="filtrarCategoria('Esika')" class="category-btn border px-4 py-2 rounded-full text-sm font-semibold" data-category="Esika">ésika</button>
-      <button onclick="filtrarCategoria('CYZONE')" class="category-btn border px-4 py-2 rounded-full text-sm font-semibold" data-category="CYZONE">CYZONE</button>
+      <button onclick="filtrarCategoria('TODOS')" class="category-btn active border px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition" data-category="TODOS">Todos</button>
+      <button onclick="filtrarCategoria('REBAJAS')" class="category-btn border border-red-200 text-red-600 bg-red-50/50 px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold transition" data-category="REBAJAS"><i class="fa-solid fa-fire mr-1"></i>En Rebaja</button>
+      <button onclick="filtrarCategoria('COMBOS')" class="category-btn border border-amber-300 text-amber-700 bg-amber-50/60 px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold transition" data-category="COMBOS"><i class="fa-solid fa-gift mr-1"></i>Combos y Sets</button>
+      <button onclick="filtrarCategoria('L BEL')" class="category-btn border px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition" data-category="L BEL">L'BEL</button>
+      <button onclick="filtrarCategoria('Esika')" class="category-btn border px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition" data-category="Esika">ésika</button>
+      <button onclick="filtrarCategoria('CYZONE')" class="category-btn border px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition" data-category="CYZONE">CYZONE</button>
     </div>
 
-    <div id="loadMessage" class="text-center text-gray-500 py-5">Cargando productos...</div>
+    <div id="loadMessage" class="text-center text-gray-500 py-8 font-medium">Cargando catálogo actualizado...</div>
     <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
-    <div id="noProducts" class="hidden text-center py-16">
+    <div id="noProducts" class="hidden text-center py-16 bg-white rounded-2xl border">
       <i class="fa-solid fa-box-open text-5xl text-gray-300"></i>
-      <p id="noProductsText" class="mt-4 text-gray-500">No encontramos productos.</p>
+      <p id="noProductsText" class="mt-4 text-gray-500 font-medium">No encontramos productos con ese filtro.</p>
+      <button onclick="filtrarCategoria('TODOS');document.getElementById('searchInput').value='';mostrarProductos();" class="mt-4 bg-pink-600 text-white px-5 py-2 rounded-xl text-sm font-bold">Ver todo el catálogo</button>
     </div>
   </div>
 </section>
 
-<section class="py-12 bg-white">
+<!-- ENTREGA Y SERVICIOS -->
+<section id="entrega" class="py-10 bg-white border-t">
   <div class="max-w-7xl mx-auto px-4">
-    <div class="text-center mb-10">
-      <h2 class="text-3xl font-bold">¿Cómo hacer tu pedido?</h2>
-      <p class="text-gray-500 mt-2">En 3 pasos rápidos y sin complicarte.</p>
-    </div>
-    <div class="grid md:grid-cols-3 gap-6">
-      <div class="text-center p-6">
-        <div class="w-16 h-16 mx-auto rounded-full bg-pink-100 text-pink-600 flex items-center justify-center text-2xl"><i class="fa-solid fa-magnifying-glass"></i></div>
-        <h3 class="font-bold text-lg mt-4">1. Elige y arma tu combo</h3>
-        <p class="text-gray-500 mt-2">Busca tus favoritos y suma 2+ unidades para regalía.</p>
-      </div>
-      <div class="text-center p-6">
-        <div class="w-16 h-16 mx-auto rounded-full bg-purple-100 text-purple-600 flex items-center justify-center text-2xl"><i class="fa-solid fa-gift"></i></div>
-        <h3 class="font-bold text-lg mt-4">2. Mira tu regalía en el carrito</h3>
-        <p class="text-gray-500 mt-2">Verifica cantidades, total y beneficios desbloqueados.</p>
-      </div>
-      <div class="text-center p-6">
-        <div class="w-16 h-16 mx-auto rounded-full bg-green-100 text-green-600 flex items-center justify-center text-2xl"><i class="fa-solid fa-truck"></i></div>
-        <h3 class="font-bold text-lg mt-4">3. Recibe en tu domicilio</h3>
-        <p class="text-gray-500 mt-2">Envía el pedido por WhatsApp y coordina en Palermo.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="py-14 bg-gray-50">
-  <div class="max-w-7xl mx-auto px-4">
-    <div class="text-center mb-10">
-      <h2 class="text-3xl font-bold">También ofrecemos</h2>
-      <p class="text-gray-500 mt-2">Servicios adicionales de Tienda Yuri.</p>
-    </div>
-    <div class="grid md:grid-cols-3 gap-6">
-      <div class="p-7 rounded-2xl bg-white border"><i class="fa-solid fa-print text-4xl text-pink-600"></i><h3 class="text-xl font-bold mt-4">Impresoras Epson</h3><p class="text-gray-600 mt-2">Reparación y mantenimiento de impresoras Epson.</p></div>
-      <div class="p-7 rounded-2xl bg-white border"><i class="fa-solid fa-droplet text-4xl text-purple-600"></i><h3 class="text-xl font-bold mt-4">Tintas Epson</h3><p class="text-gray-600 mt-2">Venta de tintas y productos para impresión.</p></div>
-      <div class="p-7 rounded-2xl bg-white border"><i class="fa-solid fa-laptop-code text-4xl text-pink-600"></i><h3 class="text-xl font-bold mt-4">Servicios informáticos</h3><p class="text-gray-600 mt-2">Soporte, mantenimiento y soluciones informáticas.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="contacto" class="py-14 bg-gradient-to-br from-pink-700 to-purple-700 text-white">
-  <div class="max-w-6xl mx-auto px-4">
-    <div class="grid md:grid-cols-2 gap-10 items-center">
-      <div>
-        <h2 class="text-4xl font-bold">Tienda Yuri</h2>
-        <p class="mt-4 text-white/90 text-lg">Productos de belleza L'BEL, ésika y CYZONE en Palermo, Huila.</p>
-        <div class="mt-6 space-y-3">
-          <p><i class="fa-solid fa-location-dot w-6"></i>Palermo, Huila, Colombia</p>
-          <p><i class="fa-solid fa-truck w-6"></i>Entrega a domicilio</p>
-          <p><i class="fa-brands fa-whatsapp w-6"></i>320 366 4703</p>
+    <div class="delivery-box border border-pink-200 rounded-3xl p-6 md:p-10">
+      <div class="flex flex-col md:flex-row items-center gap-6">
+        <div class="w-16 h-16 rounded-2xl bg-pink-600 text-white flex items-center justify-center text-2xl flex-shrink-0 shadow-lg"><i class="fa-solid fa-motorcycle"></i></div>
+        <div class="flex-1 text-center md:text-left">
+          <h2 class="text-2xl font-extrabold text-gray-900">Entrega rápida a domicilio en Palermo, Huila</h2>
+          <p class="text-gray-600 mt-1.5">Pide desde la web, separa tu producto al instante y paga al recibir o por transferencia.</p>
         </div>
-      </div>
-      <div class="text-center">
-        <a href="https://wa.me/573203664703" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 bg-green-500 hover:bg-green-600 px-7 py-4 rounded-xl font-bold text-lg shadow-lg">
-          <i class="fa-brands fa-whatsapp text-2xl"></i>Comprar por WhatsApp
+        <a href="https://wa.me/573203664703?text=Hola%20Yuri%2C%20quisiera%20asesor%C3%ADa%20para%20armar%20un%20combo%20con%20regal%C3%ADa." target="_blank" rel="noopener noreferrer" class="bg-green-500 hover:bg-green-600 text-white px-6 py-3.5 rounded-xl font-extrabold whitespace-nowrap shadow-md transition">
+          <i class="fa-brands fa-whatsapp mr-2 text-lg"></i>Pedir Asesoría
         </a>
       </div>
     </div>
   </div>
 </section>
 
-<footer class="bg-gray-900 text-gray-400">
-  <div class="max-w-7xl mx-auto px-4 py-8">
-    <div class="flex flex-col md:flex-row justify-between gap-4">
-      <div>
-        <h3 class="text-white font-bold text-lg">Tienda Yuri en Palermo</h3>
-        <p class="text-sm mt-1">L'BEL · ésika · CYZONE · Combos y Rebajas</p>
-        <p class="text-sm mt-2">Entrega a domicilio en Palermo, Huila</p>
-      </div>
-      <p class="text-sm">© 2026 Tienda Yuri. Todos los derechos reservados.</p>
+<!-- SERVICIOS ADICIONALES -->
+<section class="py-12 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="text-center mb-8">
+      <h2 class="text-2xl font-extrabold">Otros servicios de Tienda Yuri</h2>
+      <p class="text-gray-500 text-sm mt-1">Soluciones tecnológicas y suministros en Palermo.</p>
     </div>
+    <div class="grid md:grid-cols-3 gap-5">
+      <div class="p-6 rounded-2xl bg-white border flex items-start gap-4">
+        <div class="w-12 h-12 rounded-xl bg-pink-50 text-pink-600 flex items-center justify-center text-xl flex-shrink-0"><i class="fa-solid fa-print"></i></div>
+        <div><h3 class="font-bold text-base">Impresoras Epson</h3><p class="text-gray-600 text-sm mt-1">Mantenimiento preventivo y reparación especializada.</p></div>
+      </div>
+      <div class="p-6 rounded-2xl bg-white border flex items-start gap-4">
+        <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-xl flex-shrink-0"><i class="fa-solid fa-droplet"></i></div>
+        <div><h3 class="font-bold text-base">Tintas Originales</h3><p class="text-gray-600 text-sm mt-1">Venta de tintas Epson e insumos de impresión.</p></div>
+      </div>
+      <div class="p-6 rounded-2xl bg-white border flex items-start gap-4">
+        <div class="w-12 h-12 rounded-xl bg-pink-50 text-pink-600 flex items-center justify-center text-xl flex-shrink-0"><i class="fa-solid fa-laptop-code"></i></div>
+        <div><h3 class="font-bold text-base">Soporte Informático</h3><p class="text-gray-600 text-sm mt-1">Formateo, optimización y asistencia técnica.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" class="py-14 bg-gradient-to-br from-pink-700 to-purple-800 text-white">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="grid md:grid-cols-2 gap-8 items-center">
+      <div>
+        <h2 class="text-3xl md:text-4xl font-extrabold">Tienda Yuri Palermo</h2>
+        <p class="mt-3 text-white/90">Tu tienda de confianza en belleza L'BEL, ésika y CYZONE.</p>
+        <div class="mt-5 space-y-2 text-sm sm:text-base">
+          <p><i class="fa-solid fa-location-dot w-6 text-yellow-300"></i>Palermo, Huila, Colombia</p>
+          <p><i class="fa-brands fa-whatsapp w-6 text-green-300"></i>320 366 4703</p>
+        </div>
+      </div>
+      <div class="md:text-right">
+        <a href="https://wa.me/573203664703" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 bg-green-500 hover:bg-green-600 px-7 py-4 rounded-2xl font-extrabold text-lg shadow-xl transition">
+          <i class="fa-brands fa-whatsapp text-2xl"></i>Escribir por WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-gray-950 text-gray-400 text-sm">
+  <div class="max-w-7xl mx-auto px-4 py-8 flex flex-col md:flex-row justify-between items-center gap-4">
+    <p class="font-bold text-white">Tienda Yuri · Palermo, Huila</p>
+    <p>© 2026 Todos los derechos reservados.</p>
   </div>
 </footer>
 
 <button id="btnArriba" onclick="subirArriba()" aria-label="Volver arriba"><i class="fa-solid fa-arrow-up"></i></button>
 
-<!-- Toast de notificación -->
-<div id="toastMsg" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 bg-gray-900 text-white px-5 py-3 rounded-full text-sm font-semibold shadow-xl z-[120] items-center gap-2">
-  <i class="fa-solid fa-circle-check text-green-400"></i>
+<!-- Toast flotante -->
+<div id="toastMsg" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 bg-gray-900 text-white px-5 py-3 rounded-full text-sm font-bold shadow-2xl z-[130] items-center gap-2.5 border border-white/10">
+  <i class="fa-solid fa-circle-check text-green-400 text-base"></i>
   <span id="toastText"></span>
 </div>
 
-<!-- MODAL CARRITO -->
+<!-- MODAL CARRITO CON GAMIFICACIÓN DE REGALÍAS -->
 <div id="cartModal" class="hidden fixed inset-0 modal-bg z-[100]">
-  <div class="min-h-screen flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-hidden shadow-2xl">
-      <div class="flex items-center justify-between p-5 border-b">
+  <div class="min-h-screen flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-3xl w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+      <!-- Header Modal -->
+      <div class="flex items-center justify-between p-5 border-b bg-white">
         <div>
-          <h2 class="text-2xl font-bold"><i class="fa-solid fa-cart-shopping text-pink-600 mr-2"></i>Mi carrito</h2>
-          <p id="promoStatusText" class="text-sm text-pink-700 font-medium mt-0.5">Agrega 2+ productos para ganar regalía especial</p>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900"><i class="fa-solid fa-bag-shopping text-pink-600 mr-2"></i>Tu Bolsa de Compra</h2>
+          <p id="promoStatusText" class="text-xs sm:text-sm text-pink-700 font-bold mt-0.5">Agrega 2+ productos para ganar Regalía Sorpresa</p>
         </div>
-        <button onclick="cerrarCarrito()" class="text-gray-500 hover:text-red-500 text-xl" aria-label="Cerrar carrito"><i class="fa-solid fa-xmark"></i></button>
+        <button onclick="cerrarCarrito()" class="w-9 h-9 rounded-full bg-gray-100 hover:bg-red-100 text-gray-600 hover:text-red-600 flex items-center justify-center transition" aria-label="Cerrar carrito">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
       </div>
 
-      <!-- Barra de progreso de regalía / envío -->
-      <div class="px-5 pt-4 bg-pink-50/60 pb-3 border-b border-pink-100">
-        <div class="flex justify-between text-xs font-bold text-gray-700 mb-1.5">
-          <span id="regaliaLabel">Regalía combo (2+ productos)</span>
-          <span id="envioLabel">Domicilio gratis desde $90.000</span>
+      <!-- Barra de Progreso de Premios -->
+      <div class="px-5 py-3.5 bg-gradient-to-r from-pink-50 to-purple-50 border-b border-pink-100">
+        <div class="flex justify-between text-[11px] sm:text-xs font-extrabold text-gray-700 mb-1.5">
+          <span><i class="fa-solid fa-gift text-pink-600 mr-1"></i>Regalía (2+ ítems)</span>
+          <span><i class="fa-solid fa-truck text-purple-600 mr-1"></i>Envío Gratis ($90k)</span>
+          <span><i class="fa-solid fa-crown text-amber-500 mr-1"></i>Regalo VIP ($150k)</span>
         </div>
-        <div class="w-full h-2.5 bg-pink-100 rounded-full overflow-hidden">
-          <div id="promoProgressBar" class="h-full bg-gradient-to-r from-pink-600 to-purple-600 transition-all duration-300" style="width:0%"></div>
+        <div class="w-full h-3 bg-white rounded-full overflow-hidden border border-pink-200 p-0.5">
+          <div id="promoProgressBar" class="h-full rounded-full bg-gradient-to-r from-pink-500 via-purple-600 to-amber-500 transition-all duration-500" style="width:0%"></div>
         </div>
       </div>
 
-      <div id="cartItems" class="p-5 overflow-y-auto max-h-[42vh]"></div>
+      <!-- Lista de items -->
+      <div id="cartItems" class="p-5 overflow-y-auto flex-1 space-y-1"></div>
 
-      <div class="border-t p-5">
-        <div id="regaliaBanner" class="hidden mb-4 p-3 rounded-xl bg-purple-50 border border-purple-200 text-purple-900 text-sm font-semibold flex items-center gap-2">
-          <i class="fa-solid fa-gift text-purple-600 text-lg"></i>
+      <!-- Sugerencia rápida para completar combo (Cross-sell) -->
+      <div id="upsellBox" class="hidden px-5 py-3 bg-amber-50 border-t border-amber-200">
+        <div class="flex items-center justify-between gap-3">
+          <div class="text-xs">
+            <p class="font-extrabold text-amber-900"><i class="fa-solid fa-wand-magic-sparkles text-amber-600 mr-1"></i>¡Te falta solo 1 producto para tu Regalía!</p>
+            <p id="upsellProductName" class="text-amber-800 truncate max-w-[200px] sm:max-w-xs mt-0.5"></p>
+          </div>
+          <button id="upsellAddBtn" class="bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold px-3.5 py-2 rounded-xl whitespace-nowrap shadow-sm transition">
+            + Agregar
+          </button>
+        </div>
+      </div>
+
+      <!-- Footer Modal -->
+      <div class="border-t p-5 bg-gray-50">
+        <div id="regaliaBanner" class="hidden mb-3 p-3 rounded-2xl bg-gradient-to-r from-purple-600 to-pink-600 text-white text-xs sm:text-sm font-bold flex items-center gap-2.5 shadow">
+          <i class="fa-solid fa-gift text-yellow-300 text-lg"></i>
           <span id="regaliaBannerText"></span>
         </div>
-        <div class="flex justify-between text-xl font-bold mb-4">
-          <span>Total productos a entregar</span>
-          <span id="cartTotal" class="text-pink-600">$0</span>
+
+        <div id="ahorroTotalRow" class="hidden flex justify-between text-xs sm:text-sm font-bold text-green-600 mb-1">
+          <span>¡Estás ahorrando con rebajas!</span>
+          <span id="cartSavings">$0</span>
         </div>
-        <div class="grid sm:grid-cols-2 gap-3">
-          <button onclick="vaciarCarrito()" class="border border-red-400 text-red-500 hover:bg-red-50 py-3 rounded-xl font-semibold">
-            <i class="fa-solid fa-trash mr-2"></i>Vaciar carrito
+
+        <div class="flex justify-between items-center text-lg sm:text-xl font-extrabold mb-4">
+          <span class="text-gray-800">Total a pagar</span>
+          <span id="cartTotal" class="text-pink-600 text-2xl">$0</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <button onclick="vaciarCarrito()" class="border border-gray-300 bg-white text-gray-600 hover:text-red-600 hover:border-red-300 py-3 rounded-xl text-xs sm:text-sm font-bold transition">
+            <i class="fa-solid fa-trash mr-1"></i>Vaciar
           </button>
-          <button onclick="enviarPedidoWhatsApp()" class="bg-green-500 hover:bg-green-600 text-white py-3 rounded-xl font-bold">
-            <i class="fa-brands fa-whatsapp mr-2"></i>Registrar pedido y enviar
+          <button onclick="enviarPedidoWhatsApp()" class="sm:col-span-2 bg-green-500 hover:bg-green-600 text-white py-3.5 rounded-xl font-extrabold text-sm sm:text-base shadow-lg transition flex items-center justify-center">
+            <i class="fa-brands fa-whatsapp mr-2 text-xl"></i>Confirmar Pedido y Regalía
           </button>
         </div>
       </div>
@@ -365,14 +387,14 @@ body{font-family:Arial,Helvetica,sans-serif}
 <!-- MODAL LOGIN -->
 <div id="loginModal" class="hidden fixed inset-0 modal-bg z-[110]">
   <div class="min-h-screen flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl p-6 w-full max-w-md">
+    <div class="bg-white rounded-2xl p-6 w-full max-w-md shadow-2xl">
       <div class="flex justify-between items-center mb-5">
-        <h2 class="text-2xl font-bold">Mi cuenta</h2>
-        <button onclick="cerrarLogin()" class="text-gray-500 text-xl" aria-label="Cerrar sesión"><i class="fa-solid fa-xmark"></i></button>
+        <h2 class="text-xl font-extrabold">Acceso Administrador</h2>
+        <button onclick="cerrarLogin()" class="text-gray-500 text-xl" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
       </div>
-      <input id="emailLogin" type="email" placeholder="Correo electrónico" autocomplete="username" class="w-full border rounded-lg px-4 py-3 mb-3">
-      <input id="passwordLogin" type="password" placeholder="Contraseña" autocomplete="current-password" class="w-full border rounded-lg px-4 py-3 mb-4">
-      <button onclick="iniciarSesion()" class="w-full bg-pink-600 hover:bg-pink-700 text-white py-3 rounded-lg font-bold">Iniciar sesión</button>
+      <input id="emailLogin" type="email" placeholder="Correo electrónico" autocomplete="username" class="w-full border rounded-xl px-4 py-3 mb-3 text-sm">
+      <input id="passwordLogin" type="password" placeholder="Contraseña" autocomplete="current-password" class="w-full border rounded-xl px-4 py-3 mb-4 text-sm">
+      <button onclick="iniciarSesion()" class="w-full bg-pink-600 hover:bg-pink-700 text-white py-3 rounded-xl font-bold text-sm">Iniciar sesión</button>
       <p id="loginMessage" class="text-center text-sm mt-4"></p>
     </div>
   </div>
@@ -384,8 +406,12 @@ body{font-family:Arial,Helvetica,sans-serif}
 const SUPABASE_URL = 'https://ljmryxtbcgrtcsxhwnvl.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_5pkF_bmKNgvSaGs0ht6ZRw_3Nop9t-Z';
 const WHATSAPP = '573203664703';
-const MONTO_ENVIO_GRATIS = 90000;
+
+// Reglas de Negocio para Combos y Regalías
 const MIN_ITEMS_REGALIA = 2;
+const MONTO_ENVIO_GRATIS = 90000;
+const MONTO_REGALO_VIP = 150000;
+
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 let productos = [];
@@ -426,7 +452,7 @@ function mostrarNotificacion(mensaje) {
   toastTimer = setTimeout(() => {
     toast.classList.add('hidden');
     toast.classList.remove('flex');
-  }, 2400);
+  }, 2600);
 }
 
 function actualizarBotonArriba() {
@@ -445,7 +471,7 @@ function toggleMenu() {
 
 async function cargarProductos() {
   const loadMessage = document.getElementById('loadMessage');
-  loadMessage.textContent = 'Cargando productos...';
+  loadMessage.textContent = 'Cargando catálogo actualizado...';
   try {
     const { data, error } = await supabaseClient
       .from('Productos')
@@ -456,10 +482,11 @@ async function cargarProductos() {
     productos = Array.isArray(data) ? data : [];
     loadMessage.textContent = '';
     mostrarProductos();
+    actualizarCarrito();
   } catch (error) {
-    console.error('No se pudieron cargar los productos desde Supabase:', error);
+    console.error('Error cargando productos:', error);
     productos = [];
-    loadMessage.textContent = 'No se pudieron cargar los productos. Comprueba la conexión o permisos de Supabase.';
+    loadMessage.textContent = 'No se pudieron cargar los productos. Verifica tu conexión.';
     mostrarProductos();
   }
 }
@@ -470,6 +497,11 @@ function obtenerMarca(producto) {
 
 function obtenerImagen(producto) {
   return producto.Imagen || producto.imagen || producto.image || '';
+}
+
+function esComboProducto(producto) {
+  const texto = `${producto.Nombre || ''} ${producto.Descripción || ''} ${producto['Categoría'] || ''}`.toLowerCase();
+  return /\b(combo|duo|dúo|set|kit|regalia|regalía|estuche|paquete)\b/.test(texto);
 }
 
 function calcularDescuento(producto) {
@@ -493,6 +525,7 @@ function mostrarProductos() {
     const descripcion = String(producto.Descripción || '').toLowerCase();
     const marca = String(obtenerMarca(producto)).toLowerCase();
     const categoria = String(producto['Categoría'] || '').toLowerCase();
+
     const coincideBusqueda = !busqueda ||
       nombre.includes(busqueda) ||
       descripcion.includes(busqueda) ||
@@ -502,6 +535,8 @@ function mostrarProductos() {
     let coincideCategoria = true;
     if (categoriaActual === 'REBAJAS') {
       coincideCategoria = calcularDescuento(producto) > 0;
+    } else if (categoriaActual === 'COMBOS') {
+      coincideCategoria = esComboProducto(producto);
     } else if (categoriaActual !== 'TODOS') {
       coincideCategoria = normalizarCategoria(obtenerMarca(producto)) === normalizarCategoria(categoriaActual);
     }
@@ -513,49 +548,71 @@ function mostrarProductos() {
   noProducts.classList.toggle('hidden', lista.length > 0);
   if (!lista.length) {
     noProductsText.textContent = productos.length
-      ? 'No hay productos para esta búsqueda o filtro.'
-      : 'Todavía no hay productos activos para mostrar.';
+      ? 'No hay productos en esta categoría por ahora.'
+      : 'Todavía no hay productos activos.';
   }
 
   lista.forEach(producto => {
-    const card = document.createElement('article');
-    card.className = 'product-card bg-white rounded-2xl overflow-hidden border animar';
     const precio = Number(producto.Precio || 0);
     const precioAnterior = Number(producto.Precio_Anterior || 0);
     const descuento = calcularDescuento(producto);
+    const ahorro = precioAnterior > precio ? (precioAnterior - precio) : 0;
     const stock = Number(producto.Stock || 0);
     const imagen = obtenerImagen(producto);
     const marca = obtenerMarca(producto) || 'Belleza';
+    const esCombo = esComboProducto(producto);
     const disponible = precio > 0 && stock > 0;
     const precioAnteriorValido = precioAnterior > precio && descuento > 0;
 
+    const card = document.createElement('article');
+    card.className = `product-card bg-white rounded-2xl overflow-hidden border flex flex-col justify-between animar relative ${esCombo ? 'combo-highlight' : 'border-gray-200'}`;
+
+    const badgeSuperior = esCombo
+      ? `<span class="absolute top-3 left-3 z-10 bg-amber-500 text-white text-[11px] font-extrabold px-3 py-1 rounded-full shadow"><i class="fa-solid fa-gift mr-1"></i>COMBO REGALÍA</span>`
+      : (precioAnteriorValido ? `<span class="absolute top-3 left-3 z-10 discount-badge shadow">-${descuento}% HOY</span>` : '');
+
     const imagenHTML = imagen
-      ? `<img src="${escapeHtml(imagen)}" alt="${escapeHtml(producto.Nombre || 'Producto')}" loading="lazy" class="w-full h-56 object-cover" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="hidden h-56 bg-gradient-to-br from-pink-100 to-purple-100 items-center justify-center text-pink-600 text-6xl"><i class="fa-solid fa-spray-can-sparkles"></i></div>`
-      : `<div class="h-56 bg-gradient-to-br from-pink-100 to-purple-100 flex items-center justify-center text-pink-600 text-6xl"><i class="fa-solid fa-spray-can-sparkles"></i></div>`;
+      ? `<div class="relative overflow-hidden bg-gray-100">${badgeSuperior}<img src="${escapeHtml(imagen)}" alt="${escapeHtml(producto.Nombre || 'Producto')}" loading="lazy" class="w-full h-56 object-cover hover:scale-105 transition duration-300" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="hidden h-56 bg-gradient-to-br from-pink-100 to-purple-100 items-center justify-center text-pink-600 text-6xl"><i class="fa-solid fa-spray-can-sparkles"></i></div></div>`
+      : `<div class="relative h-56 bg-gradient-to-br from-pink-100 to-purple-100 flex items-center justify-center text-pink-600 text-6xl">${badgeSuperior}<i class="fa-solid fa-spray-can-sparkles"></i></div>`;
 
     const precioHTML = precio > 0
       ? (precioAnteriorValido
-          ? `<div class="sale-box"><div><div class="discount-top"><span class="discount-badge">-${descuento}% REBAJA</span></div><p class="old-price">Antes: ${formatearPrecio(precioAnterior)}</p><p class="sale-price">${formatearPrecio(precio)}</p></div></div>`
-          : `<div class="sale-box"><div><p class="price-label">Precio</p><p class="sale-price">${formatearPrecio(precio)}</p></div></div>`)
-      : `<p class="text-sm font-bold text-gray-500 mt-3">Consultar</p>`;
+          ? `<div class="mt-2">
+               <div class="flex items-center gap-2">
+                 <span class="old-price">${formatearPrecio(precioAnterior)}</span>
+                 <span class="text-[11px] font-extrabold text-green-600 bg-green-50 px-2 py-0.5 rounded-full">Ahorras ${formatearPrecio(ahorro)}</span>
+               </div>
+               <p class="sale-price mt-1">${formatearPrecio(precio)}</p>
+             </div>`
+          : `<div class="mt-2"><p class="text-[11px] text-gray-400 font-bold uppercase">Precio especial</p><p class="sale-price">${formatearPrecio(precio)}</p></div>`)
+      : `<p class="text-sm font-bold text-gray-500 mt-3">Consultar precio</p>`;
+
+    let stockBadge = `<span class="text-xs text-gray-500 font-medium">Agotado</span>`;
+    if (stock > 0 && stock <= 3) {
+      stockBadge = `<span class="text-xs text-orange-600 font-extrabold stock-urgente"><i class="fa-solid fa-fire-flame-curved mr-1"></i>¡Solo quedan ${stock}!</span>`;
+    } else if (stock > 3) {
+      stockBadge = `<span class="text-xs text-emerald-600 font-bold"><i class="fa-solid fa-check-circle mr-1"></i>Disponible (${stock})</span>`;
+    }
 
     card.innerHTML = `
-      ${imagenHTML}
-      <div class="p-5">
-        <span class="inline-block bg-pink-100 text-pink-700 px-3 py-1 rounded-full text-xs font-bold mb-3">${escapeHtml(marca)}</span>
-        <h3 class="font-bold text-lg">${escapeHtml(producto.Nombre || 'Producto')}</h3>
-        <p class="text-gray-500 text-sm mt-2 line-clamp-2">${escapeHtml(producto.Descripción || 'Producto disponible en Tienda Yuri.')}</p>
-        <div class="flex items-end justify-between gap-3 mt-5">
-          <div class="min-w-0">
-            ${precioHTML}
-            <p class="text-xs text-gray-500 mt-2">${stock > 0 ? `Disponibles: ${stock}` : 'Consultar disponibilidad'}</p>
+      <div>
+        ${imagenHTML}
+        <div class="p-5 pb-2">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="inline-block bg-pink-100 text-pink-700 px-3 py-0.5 rounded-full text-xs font-extrabold">${escapeHtml(marca)}</span>
+            ${stockBadge}
           </div>
-          <button ${disponible ? '' : 'disabled'} onclick="agregarAlCarrito(${Number(producto.id)})"
-            class="${disponible ? 'bg-pink-600 hover:bg-pink-700' : 'bg-gray-300 cursor-not-allowed'} text-white px-4 py-3 rounded-xl transition"
-            title="${disponible ? 'Agregar al carrito' : 'Precio o existencia por confirmar'}">
-            <i class="fa-solid fa-cart-plus"></i>
-          </button>
+          <h3 class="font-extrabold text-base text-gray-900 leading-snug">${escapeHtml(producto.Nombre || 'Producto')}</h3>
+          <p class="text-gray-500 text-xs mt-1.5 line-clamp-2">${escapeHtml(producto.Descripción || 'Producto original disponible para entrega en Palermo.')}</p>
         </div>
+      </div>
+      <div class="p-5 pt-2">
+        ${precioHTML}
+        <button ${disponible ? '' : 'disabled'} onclick="agregarAlCarrito(${Number(producto.id)})"
+          class="w-full mt-4 ${disponible ? 'bg-pink-600 hover:bg-pink-700 shadow-md hover:shadow-lg' : 'bg-gray-300 cursor-not-allowed'} text-white py-3 px-4 rounded-xl font-extrabold text-sm transition flex items-center justify-center gap-2">
+          <i class="fa-solid ${disponible ? 'fa-cart-plus' : 'fa-ban'}"></i>
+          <span>${disponible ? 'Agregar a mi bolsa' : 'Sin stock'}</span>
+        </button>
       </div>`;
     grid.appendChild(card);
   });
@@ -588,24 +645,42 @@ function agregarAlCarrito(id) {
   const producto = productos.find(p => Number(p.id) === Number(id));
   if (!producto) return;
   const precio = Number(producto.Precio || 0);
+  const precioAnterior = Number(producto.Precio_Anterior || 0);
   const stock = Number(producto.Stock || 0);
+
   if (precio <= 0 || stock <= 0) {
-    mostrarNotificacion('Consulta disponibilidad de este producto por WhatsApp.');
+    mostrarNotificacion('Producto sin existencias por el momento.');
     return;
   }
+
   const existente = carrito.find(item => Number(item.id) === Number(id));
   if (existente) {
     if (existente.cantidad >= stock) {
-      mostrarNotificacion('Ya alcanzaste las unidades disponibles.');
+      mostrarNotificacion(`¡Alcanzaste el máximo disponible (${stock})!`);
       return;
     }
     existente.cantidad++;
   } else {
-    carrito.push({ id: producto.id, nombre: producto.Nombre, precio, cantidad: 1, stock });
+    carrito.push({
+      id: producto.id,
+      nombre: producto.Nombre,
+      precio,
+      precioAnterior: precioAnterior > precio ? precioAnterior : precio,
+      cantidad: 1,
+      stock,
+      esCombo: esComboProducto(producto)
+    });
   }
+
   guardarCarrito();
   actualizarCarrito();
-  mostrarNotificacion(`Agregado: ${producto.Nombre}`);
+
+  const beneficios = evaluarBeneficiosCarrito();
+  if (beneficios.totalUnidades === MIN_ITEMS_REGALIA) {
+    mostrarNotificacion('🎉 ¡Desbloqueaste Regalía Sorpresa por tu combo!');
+  } else {
+    mostrarNotificacion(`Agregado: ${producto.Nombre}`);
+  }
 }
 
 function cargarCarrito() {
@@ -624,14 +699,30 @@ function guardarCarrito() {
 function evaluarBeneficiosCarrito() {
   const totalUnidades = carrito.reduce((acc, item) => acc + Number(item.cantidad || 0), 0);
   const subtotal = carrito.reduce((acc, item) => acc + (Number(item.precio || 0) * Number(item.cantidad || 0)), 0);
-  const tieneRegaliaCombo = totalUnidades >= MIN_ITEMS_REGALIA;
+  const ahorroTotal = carrito.reduce((acc, item) => {
+    const pAnt = Number(item.precioAnterior || item.precio || 0);
+    const pAct = Number(item.precio || 0);
+    return acc + Math.max(0, (pAnt - pAct) * Number(item.cantidad || 0));
+  }, 0);
+  const contieneCombo = carrito.some(item => item.esCombo);
+
+  const tieneRegaliaSorpresa = totalUnidades >= MIN_ITEMS_REGALIA || contieneCombo;
   const tieneEnvioGratis = subtotal >= MONTO_ENVIO_GRATIS;
-  return { totalUnidades, subtotal, tieneRegaliaCombo, tieneEnvioGratis };
+  const tieneRegaloVIP = subtotal >= MONTO_REGALO_VIP;
+
+  return {
+    totalUnidades,
+    subtotal,
+    ahorroTotal,
+    tieneRegaliaSorpresa,
+    tieneEnvioGratis,
+    tieneRegaloVIP
+  };
 }
 
 function actualizarCarrito() {
-  const { totalUnidades, subtotal, tieneRegaliaCombo, tieneEnvioGratis } = evaluarBeneficiosCarrito();
-  document.getElementById('cartCount').textContent = totalUnidades;
+  const b = evaluarBeneficiosCarrito();
+  document.getElementById('cartCount').textContent = b.totalUnidades;
 
   const container = document.getElementById('cartItems');
   const totalElement = document.getElementById('cartTotal');
@@ -639,73 +730,107 @@ function actualizarCarrito() {
   const promoProgressBar = document.getElementById('promoProgressBar');
   const regaliaBanner = document.getElementById('regaliaBanner');
   const regaliaBannerText = document.getElementById('regaliaBannerText');
+  const ahorroTotalRow = document.getElementById('ahorroTotalRow');
+  const cartSavings = document.getElementById('cartSavings');
+  const upsellBox = document.getElementById('upsellBox');
 
   if (!container || !totalElement) return;
 
   if (!carrito.length) {
-    if (promoStatusText) promoStatusText.textContent = 'Agrega 2+ productos para ganar regalía especial';
-    if (promoProgressBar) promoProgressBar.style.width = '0%';
-    if (regaliaBanner) regaliaBanner.classList.add('hidden');
+    promoStatusText.textContent = 'Agrega 2+ productos para ganar Regalía Sorpresa';
+    promoProgressBar.style.width = '0%';
+    regaliaBanner.classList.add('hidden');
+    ahorroTotalRow.classList.add('hidden');
+    upsellBox.classList.add('hidden');
     container.innerHTML = `
       <div class="text-center py-10">
-        <i class="fa-solid fa-cart-shopping text-5xl text-gray-300"></i>
-        <p class="mt-4 text-gray-500">Tu carrito está vacío.</p>
-        <button onclick="cerrarCarrito();document.getElementById('productos').scrollIntoView({behavior:'smooth'})" class="mt-4 bg-pink-600 text-white px-5 py-2 rounded-lg font-semibold">Ver productos</button>
+        <i class="fa-solid fa-bag-shopping text-5xl text-gray-200"></i>
+        <p class="mt-4 text-gray-500 font-semibold">Tu bolsa está vacía.</p>
+        <p class="text-xs text-gray-400 mt-1">Arma tu combo hoy y llévate un regalo.</p>
+        <button onclick="cerrarCarrito();document.getElementById('productos').scrollIntoView({behavior:'smooth'})" class="mt-5 bg-pink-600 text-white px-6 py-2.5 rounded-xl text-sm font-bold shadow">Explorar Catálogo</button>
       </div>`;
     totalElement.textContent = '$0';
     return;
   }
 
-  let progreso = 0;
-  if (tieneRegaliaCombo && tieneEnvioGratis) {
+  // Cálculo de barra de progreso y textos motivacionales
+  let progreso = 25;
+  if (b.tieneRegaloVIP) {
     progreso = 100;
-    if (promoStatusText) promoStatusText.textContent = '¡Combo desbloqueado! Regalía + domicilio en Palermo incluidos';
-  } else if (tieneRegaliaCombo) {
-    progreso = Math.min(90, Math.max(50, Math.round((subtotal / MONTO_ENVIO_GRATIS) * 100)));
-    const faltante = Math.max(0, MONTO_ENVIO_GRATIS - subtotal);
-    if (promoStatusText) promoStatusText.textContent = `¡Regalía lista! Suma ${formatearPrecio(faltante)} más para domicilio gratis`;
+    promoStatusText.textContent = '👑 ¡NIVEL MÁXIMO! Regalía VIP + Envío Gratis desbloqueados';
+  } else if (b.tieneEnvioGratis) {
+    progreso = 75;
+    const faltaVIP = MONTO_REGALO_VIP - b.subtotal;
+    promoStatusText.textContent = `🚚 ¡Envío Gratis listo! Suma ${formatearPrecio(faltaVIP)} para Regalía VIP`;
+  } else if (b.tieneRegaliaSorpresa) {
+    progreso = 50;
+    const faltaEnvio = MONTO_ENVIO_GRATIS - b.subtotal;
+    promoStatusText.textContent = `🎁 ¡Regalía Sorpresa ganada! Suma ${formatearPrecio(faltaEnvio)} para Envío Gratis`;
   } else {
-    progreso = 45;
-    if (promoStatusText) promoStatusText.textContent = 'Agrega 1 producto más para desbloquear tu regalía de combo';
+    progreso = 25;
+    promoStatusText.textContent = '✨ ¡Agrega 1 producto más y llévate una Regalía Sorpresa!';
   }
-  if (promoProgressBar) promoProgressBar.style.width = `${progreso}%`;
+  promoProgressBar.style.width = `${progreso}%`;
 
-  if (regaliaBanner && regaliaBannerText) {
-    if (tieneRegaliaCombo || tieneEnvioGratis) {
-      const partes = [];
-      if (tieneRegaliaCombo) partes.push('Regalía especial por combo (2+ productos)');
-      if (tieneEnvioGratis) partes.push('Domicilio gratis en Palermo');
-      regaliaBannerText.textContent = 'Beneficio activo: ' + partes.join(' + ');
-      regaliaBanner.classList.remove('hidden');
+  // Banner de premios activos
+  const premios = [];
+  if (b.tieneRegaloVIP) premios.push('Regalía VIP de Tamaño Especial');
+  else if (b.tieneRegaliaSorpresa) premios.push('Regalía Sorpresa por Combo');
+  if (b.tieneEnvioGratis) premios.push('Domicilio GRATIS en Palermo');
+
+  if (premios.length > 0) {
+    regaliaBannerText.textContent = '¡Ganaste! ' + premios.join(' + ');
+    regaliaBanner.classList.remove('hidden');
+  } else {
+    regaliaBanner.classList.add('hidden');
+  }
+
+  // Mostrar ahorro total si compró cosas en rebaja
+  if (b.ahorroTotal > 0) {
+    cartSavings.textContent = formatearPrecio(b.ahorroTotal);
+    ahorroTotalRow.classList.remove('hidden');
+  } else {
+    ahorroTotalRow.classList.add('hidden');
+  }
+
+  // Sugerencia inteligente (Upsell) si le falta 1 producto para regalía
+  if (!b.tieneRegaliaSorpresa && productos.length > 0) {
+    const sugerido = productos.find(p => p.Stock > 0 && p.Precio > 0 && !carrito.some(c => Number(c.id) === Number(p.id)));
+    if (sugerido) {
+      document.getElementById('upsellProductName').textContent = `${sugerido.Nombre} (${formatearPrecio(sugerido.Precio)})`;
+      document.getElementById('upsellAddBtn').onclick = () => agregarAlCarrito(sugerido.id);
+      upsellBox.classList.remove('hidden');
     } else {
-      regaliaBanner.classList.add('hidden');
+      upsellBox.classList.add('hidden');
     }
+  } else {
+    upsellBox.classList.add('hidden');
   }
 
   container.innerHTML = '';
   carrito.forEach((item, index) => {
     const itemSubtotal = Number(item.precio) * Number(item.cantidad);
     const div = document.createElement('div');
-    div.className = 'flex gap-4 items-center border-b py-4';
+    div.className = 'flex gap-3 sm:gap-4 items-center border-b border-gray-100 py-3.5';
     div.innerHTML = `
-      <div class="w-12 h-12 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center"><i class="fa-solid fa-bag-shopping"></i></div>
-      <div class="flex-1">
-        <h3 class="font-bold">${escapeHtml(item.nombre)}</h3>
-        <p class="text-sm text-gray-500">${formatearPrecio(item.precio)}</p>
+      <div class="w-11 h-11 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-sparkles"></i></div>
+      <div class="flex-1 min-w-0">
+        <h3 class="font-bold text-sm text-gray-900 truncate">${escapeHtml(item.nombre)}</h3>
+        <p class="text-xs text-gray-500">${formatearPrecio(item.precio)} c/u</p>
         <div class="flex items-center gap-2 mt-2">
-          <button onclick="cambiarCantidad(${index},-1)" class="w-8 h-8 border rounded-lg">−</button>
-          <span class="font-bold">${item.cantidad}</span>
-          <button onclick="cambiarCantidad(${index},1)" class="w-8 h-8 border rounded-lg">+</button>
+          <button onclick="cambiarCantidad(${index},-1)" class="w-7 h-7 border rounded-lg font-bold hover:bg-gray-100">−</button>
+          <span class="font-extrabold text-sm px-1">${item.cantidad}</span>
+          <button onclick="cambiarCantidad(${index},1)" class="w-7 h-7 border rounded-lg font-bold hover:bg-gray-100">+</button>
         </div>
       </div>
       <div class="text-right">
-        <p class="font-bold text-pink-600">${formatearPrecio(itemSubtotal)}</p>
-        <button onclick="eliminarProductoCarrito(${index})" class="text-red-500 text-sm mt-2"><i class="fa-solid fa-trash"></i></button>
+        <p class="font-extrabold text-pink-600 text-sm sm:text-base">${formatearPrecio(itemSubtotal)}</p>
+        <button onclick="eliminarProductoCarrito(${index})" class="text-gray-400 hover:text-red-500 text-xs mt-2 transition"><i class="fa-solid fa-trash mr-1"></i>Quitar</button>
       </div>`;
     container.appendChild(div);
   });
 
-  totalElement.textContent = formatearPrecio(subtotal);
+  totalElement.textContent = formatearPrecio(b.subtotal);
 }
 
 function cambiarCantidad(index, cambio) {
@@ -715,7 +840,7 @@ function cambiarCantidad(index, cambio) {
   if (nuevaCantidad <= 0) {
     carrito.splice(index, 1);
   } else if (item.stock && nuevaCantidad > item.stock) {
-    mostrarNotificacion('No hay más unidades disponibles.');
+    mostrarNotificacion('No hay más unidades en stock.');
     return;
   } else {
     item.cantidad = nuevaCantidad;
@@ -735,7 +860,7 @@ function vaciarCarrito() {
   carrito = [];
   guardarCarrito();
   actualizarCarrito();
-  mostrarNotificacion('Carrito vaciado');
+  mostrarNotificacion('Bolsa vaciada');
 }
 
 function abrirCarrito() {
@@ -751,7 +876,7 @@ function cerrarCarrito() {
 
 async function enviarPedidoWhatsApp() {
   if (!carrito.length) {
-    mostrarNotificacion('Tu carrito está vacío.');
+    mostrarNotificacion('Tu bolsa está vacía.');
     return;
   }
 
@@ -760,7 +885,7 @@ async function enviarPedidoWhatsApp() {
   const boton = document.querySelector('#cartModal button[onclick="enviarPedidoWhatsApp()"]');
   if (boton) {
     boton.disabled = true;
-    boton.textContent = 'Registrando pedido...';
+    boton.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i>Separando productos...';
   }
 
   try {
@@ -774,18 +899,30 @@ async function enviarPedidoWhatsApp() {
     });
 
     if (error) throw error;
-    if (!data || !data.pedido_id) throw new Error('Supabase no confirmó el registro del pedido.');
+    if (!data || !data.pedido_id) throw new Error('No se pudo confirmar el pedido.');
 
     const pedidoId = data.pedido_id;
     const total = Number(data.total);
-    let mensaje = `Hola Yuri 👋\n\n📦 NUEVO PEDIDO #${pedidoId}\n\n`;
+    let mensaje = `Hola Yuri 👋✨\n\n🛍️ *NUEVO PEDIDO #${pedidoId}*\n\n`;
     (data.detalles || []).forEach(item => {
-      mensaje += `🛍️ ${item.nombre}\nCantidad: ${item.cantidad}\nPrecio: ${formatearPrecio(item.precio)}\nSubtotal: ${formatearPrecio(item.subtotal)}\n\n`;
+      mensaje += `▪️ *${item.nombre}*\n   Cant: ${item.cantidad} x ${formatearPrecio(item.precio)} = *${formatearPrecio(item.subtotal)}*\n`;
     });
-    mensaje += `💰 TOTAL: ${formatearPrecio(total)}\n`;
-    if (beneficios.tieneRegaliaCombo) mensaje += `🎁 Beneficio: Regalía por combo (2+ productos)\n`;
-    if (beneficios.tieneEnvioGratis) mensaje += `🚚 Beneficio: Domicilio gratis en Palermo\n`;
-    mensaje += `\n📍 Solicito entrega a domicilio en Palermo, Huila.\nPor favor, confirmar y coordinar la entrega.`;
+
+    mensaje += `\n💰 *TOTAL A PAGAR: ${formatearPrecio(total)}*\n`;
+    if (beneficios.ahorroTotal > 0) {
+      mensaje += `🏷️ Ahorro aplicado: ${formatearPrecio(beneficios.ahorroTotal)}\n`;
+    }
+    if (beneficios.tieneRegaloVIP) {
+      mensaje += `👑 *PREMIO DESBLOQUEADO:* Regalía VIP Tamaño Especial\n`;
+    } else if (beneficios.tieneRegaliaSorpresa) {
+      mensaje += `🎁 *PREMIO DESBLOQUEADO:* Regalía Sorpresa por Combo\n`;
+    }
+    if (beneficios.tieneEnvioGratis) {
+      mensaje += `🚚 *ENVÍO:* Domicilio GRATIS en Palermo\n`;
+    } else {
+      mensaje += `🚚 *ENVÍO:* Domicilio en Palermo, Huila\n`;
+    }
+    mensaje += `\n📍 Por favor confírmame la hora de entrega. ¡Gracias!`;
 
     carrito = [];
     guardarCarrito();
@@ -799,15 +936,15 @@ async function enviarPedidoWhatsApp() {
     } else {
       window.location.href = url;
     }
-    mostrarNotificacion(`¡Pedido #${pedidoId} registrado!`);
+    mostrarNotificacion(`¡Pedido #${pedidoId} confirmado con éxito!`);
   } catch (error) {
     console.error('Error al registrar el pedido:', error);
     if (ventanaWhatsApp && !ventanaWhatsApp.closed) ventanaWhatsApp.close();
-    mostrarNotificacion(error.message || 'No se pudo registrar el pedido. Inténtalo de nuevo.');
+    mostrarNotificacion(error.message || 'No se pudo registrar el pedido.');
   } finally {
     if (boton) {
       boton.disabled = false;
-      boton.innerHTML = '<i class="fa-brands fa-whatsapp mr-2"></i>Registrar pedido y enviar';
+      boton.innerHTML = '<i class="fa-brands fa-whatsapp mr-2 text-xl"></i>Confirmar Pedido y Regalía';
     }
   }
 }
@@ -829,16 +966,16 @@ async function iniciarSesion() {
     message.className = 'text-center text-sm mt-4 text-red-500';
     return;
   }
-  message.textContent = 'Iniciando sesión...';
+  message.textContent = 'Verificando...';
   message.className = 'text-center text-sm mt-4 text-gray-500';
   try {
     const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
     if (error) throw error;
-    message.textContent = 'Sesión iniciada correctamente.';
+    message.textContent = '¡Bienvenido!';
     message.className = 'text-center text-sm mt-4 text-green-600';
     setTimeout(cerrarLogin, 1000);
   } catch (error) {
-    message.textContent = error.message || 'No se pudo iniciar sesión.';
+    message.textContent = error.message || 'Credenciales incorrectas.';
     message.className = 'text-center text-sm mt-4 text-red-500';
   }
 }
